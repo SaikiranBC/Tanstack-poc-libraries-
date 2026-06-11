@@ -1,0 +1,20 @@
+{
+  "name": "typed-task-board",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "typecheck": "node_modules/typescript/bin/tsc --noEmit",
+    "build": "node_modules/typescript/bin/tsc",
+    "start": "node -e \"const {spawn}=require('child_process'),http=require('http'),fs=require('fs'),path=require('path');const tsc=spawn('node_modules/typescript/bin/tsc',['--watch','--preserveWatchOutput'],{stdio:'inherit'});const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.pptx':'application/vnd.openxmlformats-officedocument.presentationml.presentation'};const server=http.createServer((req,res)=>{const url=req.url==='/'?'/index.html':decodeURIComponent(req.url.split('?')[0]);const file=path.join(process.cwd(),url);if(!file.startsWith(process.cwd())){res.writeHead(403);res.end('Forbidden');return;}fs.readFile(file,(err,data)=>{if(err){res.writeHead(404);res.end('Not found');return;}res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});res.end(data);});});server.listen(5173,'127.0.0.1',()=>console.log('Server running at http://localhost:5173/'));process.on('SIGINT',()=>{tsc.kill();server.close(()=>process.exit(0));});\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/node": "^25.9.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  }
+}
